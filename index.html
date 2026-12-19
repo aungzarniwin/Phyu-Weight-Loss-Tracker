@@ -4,387 +4,263 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#16845b">
 <title>Phyu Weight Loss Tracker</title>
 <style>
-:root{--g:#16845b;--dark:#123d30;--bg:#f3f7f5;--line:#e2ebe5;--muted:#718078;--red:#d95353;--orange:#e69b35}
+:root{--green:#39866b;--light:#eaf5ef;--bg:#f5f7f5;--dark:#24352d;--muted:#718078;--orange:#edaa58}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#20352b;font-family:Arial,"Noto Sans Myanmar",sans-serif}
-header{background:linear-gradient(135deg,#116b4b,#28a879);color:white;padding:24px 18px;border-radius:0 0 24px 24px}
-header h1{font-size:22px;margin:0 0 7px}
-header p{font-size:12px;margin:0;opacity:.9}
-main{max-width:1050px;margin:auto;padding:14px}
-nav{display:flex;gap:7px;overflow-x:auto;padding:12px 0}
-nav button{border:0;background:white;border-radius:10px;padding:11px 13px;white-space:nowrap;color:#456052;font-weight:bold}
-nav button.active{background:var(--g);color:white}
+body{margin:0;background:var(--bg);font-family:Arial,"Noto Sans Myanmar",sans-serif;color:var(--dark)}
+header{background:linear-gradient(135deg,#286e56,#69a98a);color:white;padding:24px 18px 30px;border-radius:0 0 25px 25px}
+header h1{font-size:23px;margin:0 0 7px}
+header p{margin:0;font-size:13px;opacity:.9}
+.container{max-width:850px;margin:auto;padding:15px}
+.nav{display:flex;gap:7px;overflow-x:auto;margin:14px 0}
+.nav button{white-space:nowrap;border:0;padding:11px 14px;border-radius:12px;background:white;color:var(--dark);font-weight:bold}
+.nav button.active{background:var(--green);color:white}
 .page{display:none}.page.active{display:block}
-.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 3px 12px #173d2b08}
-.card h3{font-size:16px;margin:0 0 13px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.stat{font-size:25px;font-weight:bold;color:var(--dark);margin:6px 0}
-.small{font-size:12px;color:var(--muted);line-height:1.7}
-label{display:block;font-size:13px;font-weight:bold;margin:9px 0 4px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #dce7e0;border-radius:10px;background:white;font-size:14px;color:#20352b}
-.btn{border:0;border-radius:10px;background:var(--g);color:white;padding:12px 15px;font-weight:bold;cursor:pointer}
-.btn.secondary{background:#e8f3ed;color:var(--dark)}
-.btn.danger{background:#fff0f0;color:#b33}
-.btn.full{width:100%;margin-top:10px}
-.row{display:flex;gap:9px}.row>*{flex:1;min-width:0}
-.progress{height:10px;background:#e8eee9;border-radius:20px;overflow:hidden;margin:10px 0}
-.progress span{display:block;height:100%;background:var(--g);border-radius:20px}
-.item{padding:11px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px}
-.item:last-child{border:0}
-.item button{border:0;background:#fff0f0;color:#b33;padding:7px 9px;border-radius:8px}
-.pill{display:inline-block;background:#e8f3ed;color:var(--g);padding:4px 8px;border-radius:20px;font-size:11px}
-.notice{padding:12px;border-radius:12px;background:#fff8e9;border:1px solid #f1dfb7;color:#795b27;font-size:12px;line-height:1.8}
-.meal{padding:12px 0;border-bottom:1px solid var(--line)}
-.meal:last-child{border:0}
-.meal strong{font-size:13px}
-.meal p{font-size:13px;line-height:1.7;margin:5px 0}
-.meal .small{display:flex;justify-content:space-between;gap:8px}
-table{width:100%;border-collapse:collapse;font-size:12px}
-td,th{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}
-th{color:var(--muted)}
-canvas{width:100%;height:210px}
-.empty{text-align:center;color:var(--muted);padding:20px;font-size:13px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}main{padding:22px}}
-@media print{header,nav,.no-print,button{display:none!important}.page{display:none!important}#reports{display:block!important}body{background:white}.card{box-shadow:none}}
+.card{background:white;border-radius:17px;padding:15px;margin-bottom:13px;box-shadow:0 3px 14px #263d3010}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:var(--light);border-radius:14px;padding:13px}
+.stat small{color:var(--muted);display:block;margin-bottom:7px}
+.stat strong{font-size:22px;color:var(--green)}
+h2{font-size:18px;margin:5px 0 14px}
+h3{font-size:15px;margin:0 0 8px}
+.muted{color:var(--muted);font-size:12px}
+select,input,button{font:inherit}
+select,input{width:100%;padding:11px;border:1px solid #dce6df;border-radius:10px;background:white;margin:5px 0 10px}
+button.primary{background:var(--green);color:white;border:0;border-radius:10px;padding:11px 15px;font-weight:bold}
+button.secondary{background:var(--light);color:var(--green);border:0;border-radius:10px;padding:10px 13px;font-weight:bold}
+.meal{display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:center;margin:12px 0;padding-bottom:12px;border-bottom:1px solid #edf1ed}
+.meal img{width:112px;height:105px;object-fit:cover;border-radius:13px;background:#eee}
+.meal h3{margin-bottom:5px}
+.meal .meta{font-size:12px;color:var(--muted);line-height:1.8}
+.meal button{margin-top:6px}
+.progress{height:10px;background:#e8eee9;border-radius:20px;overflow:hidden;margin:8px 0}
+.progress span{display:block;height:100%;background:var(--green);width:0}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+label{font-size:13px;font-weight:bold}
+.logitem{padding:10px 0;border-bottom:1px solid #edf1ed;font-size:13px}
+.notice{background:#fff5e8;padding:12px;border-radius:12px;font-size:12px;line-height:1.7}
+.daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0}
+.daygrid button{padding:9px 0;border:1px solid #e1e9e3;background:white;border-radius:9px}
+.daygrid button.selected{background:var(--green);color:white}
+canvas{width:100%;height:190px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(max-width:430px){.meal{grid-template-columns:95px 1fr}.meal img{width:95px;height:96px}.meal h3{font-size:13px}}
 </style>
 </head>
 <body>
 <header>
-<h1>🌸 Phyu Weight Loss Tracker</h1>
-<p>Healthy Eating • Daily Budget • Weight Progress</p>
+<h1>🌿 Phyu Weight Loss Tracker</h1>
+<p>30-Day Premium Food Photo Meal Planner</p>
 </header>
-<main>
-<nav class="no-print">
-<button class="active" data-page="dashboard">Dashboard</button>
-<button data-page="plan">30-Day Plan</button>
-<button data-page="log">Daily Food Log</button>
-<button data-page="weight">Weight</button>
-<button data-page="water">Water & Exercise</button>
-<button data-page="reports">Reports</button>
-<button data-page="settings">Settings</button>
-</nav>
 
-<section id="dashboard" class="page active">
-<div class="grid">
-<div class="card"><div class="small">Current Weight</div><div class="stat" id="current">145 lb</div><div class="small" id="change">စတင်အလေးချိန်</div></div>
-<div class="card"><div class="small">Target Weight</div><div class="stat" id="target">130 lb</div><div class="small">ရည်မှန်းချက်</div></div>
-<div class="card"><div class="small">Weight Remaining</div><div class="stat" id="remaining">15 lb</div><div class="small">လျှော့ချရန်</div></div>
-<div class="card"><div class="small">Today's Calories</div><div class="stat" id="todayCal">0</div><div class="small">kcal စားသုံးမှု</div></div>
+<div class="container">
+<div class="stats">
+ <div class="stat"><small>လက်ရှိကိုယ်အလေးချိန်</small><strong id="currentWeight">145 lb</strong></div>
+ <div class="stat"><small>ရည်မှန်းကိုယ်အလေးချိန်</small><strong id="targetWeight">130 lb</strong></div>
+ <div class="stat"><small>ဒီနေ့စားသုံးပြီး ကယ်လိုရီ</small><strong id="todayCalories">0</strong><small>kcal</small></div>
+ <div class="stat"><small>ဒီနေ့စားစရိတ်</small><strong id="todayCost">0</strong><small>ကျပ်</small></div>
 </div>
-<div class="card">
-<h3>🎯 Weight Goal Progress</h3>
-<div class="progress"><span id="goalBar" style="width:0%"></span></div>
-<div class="small" id="goalText">Progress စတင်ရန် Weight မှတ်တမ်းထည့်ပါ</div>
+<div class="card" style="margin-top:13px">
+ <div class="row"><b>ရည်မှန်းချက်တိုးတက်မှု</b><b id="goalPercent">0%</b></div>
+ <div class="progress"><span id="goalBar"></span></div>
+ <div class="muted" id="goalText">15 lb လျှော့ချရန်</div>
 </div>
-<div class="grid">
-<div class="card"><div class="small">Today's Food Cost</div><div class="stat" id="todayCost">0 Ks</div><div class="small" id="budgetStatus">Budget 7,000–10,000 Ks</div></div>
-<div class="card"><div class="small">Today's Water</div><div class="stat" id="todayWater">0 ml</div><div class="small">ရေသောက်ပမာဏ</div></div>
-<div class="card"><div class="small">Exercise</div><div class="stat" id="todayExercise">0 min</div><div class="small">ယနေ့လေ့ကျင့်ခန်း</div></div>
-<div class="card"><div class="small">BMI</div><div class="stat" id="bmi">25.7</div><div class="small" id="bmiText">အရွယ်ရောက်သူ BMI</div></div>
+
+<div class="nav">
+<button class="active" onclick="showPage('plan',this)">🍱 Meal Plan</button>
+<button onclick="showPage('foodlog',this)">📝 Food Log</button>
+<button onclick="showPage('health',this)">💧 Daily Tracker</button>
+<button onclick="showPage('report',this)">📊 Report</button>
+<button onclick="showPage('settings',this)">⚙️ Settings</button>
 </div>
-<div class="card"><h3>📈 Weight History</h3><canvas id="chart" width="800" height="250"></canvas></div>
-<div class="card"><h3>📋 Today's Summary</h3><div id="summary" class="small"></div></div>
-<div class="notice">ဒီ App က နေ့စဉ်ကိုယ်တိုင်ထည့်သွင်းထားတဲ့ အချက်အလက်တွေကို အခြေခံပြီး တွက်ချက်ပေးပါတယ်။ နောက်ကွယ်မှာ အလိုအလျောက် စားသောက်မှုကို မသိနိုင်ပါ။</div>
+
+<section class="page active" id="plan">
+ <div class="card">
+  <div class="row"><h2>30-Day Meal Plan</h2><span class="muted">Day <b id="dayLabel">1</b>/30</span></div>
+  <div class="daygrid" id="dayGrid"></div>
+  <div class="notice">နေ့စဉ် မနက်စာ၊ နေ့လယ်စာ၊ ညစာနှင့် Snack ကို ပုံနှင့်တကွ ကြည့်နိုင်ပါတယ်။ အစားအစာတစ်ခုချင်းစီကို Food Log ထဲ ထည့်နိုင်ပါတယ်။</div>
+ </div>
+ <div class="card">
+  <div class="row"><h2 id="planTitle">Day 1 အစားအသောက်အစီအစဉ်</h2><span class="muted" id="planTotal">0 kcal</span></div>
+  <div id="mealList"></div>
+  <button class="primary" style="width:100%" onclick="addWholeDay()">ဒီနေ့စာ အားလုံးကို Food Log ထဲထည့်မယ်</button>
+ </div>
 </section>
 
-<section id="plan" class="page">
-<div class="card">
-<h3>🥗 30-Day Meal Plan</h3>
-<div class="small">မြန်မာအစားအစာများကို အခြေခံထားသော နမူနာအစီအစဉ်။ အစားအစာပမာဏ၊ ဆီ၊ အသားပမာဏနဲ့ ဒေသဈေးနှုန်းအလိုက် ကယ်လိုရီနှင့် ကုန်ကျစရိတ် ကွာနိုင်ပါတယ်။</div>
-<div class="row" style="margin-top:12px">
-<div><label>Day ရွေးရန်</label><select id="planDay" onchange="renderPlan()"></select></div>
-<div><label>Plan Date</label><input type="date" id="planDate"></div>
-</div>
-<div id="planContent"></div>
-<div class="grid">
-<div class="card"><div class="small">Estimated Calories</div><div class="stat" id="planCal">0</div></div>
-<div class="card"><div class="small">Estimated Cost</div><div class="stat" id="planCost">0 Ks</div></div>
-</div>
-<button class="btn full" onclick="addPlanToLog()">ဒီနေ့ Meal Plan ကို Food Log ထဲထည့်ရန်</button>
-</div>
-<div class="notice">ဈေးနှုန်းများသည် စတင်အသုံးပြုရန် ခန့်မှန်းဈေးများသာဖြစ်သည်။ ကိုယ့်ရပ်ကွက်ဈေးနှုန်းနှင့်ကိုက်ညီအောင် Settings တွင် ပြင်ဆင်နိုင်ပါတယ်။</div>
+<section class="page" id="foodlog">
+ <div class="card">
+  <h2>📝 စားခဲ့တဲ့အစားအစာ မှတ်တမ်းတင်ရန်</h2>
+  <label>နေ့စွဲ</label><input type="date" id="foodDate">
+  <label>အစားအစာအမျိုးအစား</label>
+  <select id="foodType"><option>မနက်စာ</option><option>နေ့လယ်စာ</option><option>ညစာ</option><option>Snack</option></select>
+  <label>အစားအစာအမည်</label><input id="foodName" placeholder="ဥပမာ - ကြက်ဥပြုတ် ၂ လုံး">
+  <label>ကယ်လိုရီ (kcal)</label><input id="foodKcal" type="number" placeholder="ဥပမာ - 150">
+  <label>ကုန်ကျစရိတ် (ကျပ်)</label><input id="foodPrice" type="number" placeholder="ဥပမာ - 1000">
+  <button class="primary" onclick="addFood()">မှတ်တမ်းသိမ်းမယ်</button>
+ </div>
+ <div class="card">
+  <div class="row"><h2>စားသောက်မှုမှတ်တမ်း</h2><span class="muted" id="logDateLabel"></span></div>
+  <div id="foodLogs"></div>
+ </div>
 </section>
 
-<section id="log" class="page">
-<div class="card">
-<h3>🍽️ Daily Food Log</h3>
-<label>စားသည့်နေ့</label><input type="date" id="foodDate">
-<label>Meal</label><select id="mealType"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select>
-<label>အစားအစာရွေးရန်</label><select id="foodPreset" onchange="chooseFood()"></select>
-<label>အစားအစာအမည်</label><input id="foodName" placeholder="ဥပမာ - ထမင်းနှင့် ငါးဟင်း">
-<div class="row">
-<div><label>Calories (kcal)</label><input id="foodCal" type="number" min="0" placeholder="ဥပမာ 350"></div>
-<div><label>ကုန်ကျငွေ (Ks)</label><input id="foodCost" type="number" min="0" placeholder="ဥပမာ 1500"></div>
-</div>
-<label>ပမာဏ / မှတ်ချက်</label><input id="foodQty" placeholder="ဥပမာ - ထမင်း ၁ ပန်းကန်">
-<button class="btn full" onclick="addFood()">Save Food Record</button>
-</div>
-<div class="card"><h3>Selected Date Summary</h3><div id="logSummary" class="small"></div><div id="foodList"></div></div>
+<section class="page" id="health">
+ <div class="card">
+  <h2>💧 ရေသောက်မှတ်တမ်း</h2>
+  <div class="row"><b id="waterValue">0 ml</b><span class="muted">ရည်မှန်းချက် 2,000 ml</span></div>
+  <div class="progress"><span id="waterBar"></span></div>
+  <div class="row">
+   <button class="secondary" onclick="addWater(250)">+250 ml</button>
+   <button class="secondary" onclick="addWater(500)">+500 ml</button>
+   <button class="secondary" onclick="addWater(750)">+750 ml</button>
+  </div>
+ </div>
+ <div class="card">
+  <h2>🚶 လေ့ကျင့်ခန်းမှတ်တမ်း</h2>
+  <label>လေ့ကျင့်ခန်းအမျိုးအစား</label>
+  <select id="exerciseType"><option>လမ်းလျှောက်ခြင်း</option><option>အိမ်မှုကိစ္စ</option><option>Yoga</option><option>အခြားလေ့ကျင့်ခန်း</option></select>
+  <label>ကြာချိန် (မိနစ်)</label><input type="number" id="exerciseMinutes" placeholder="ဥပမာ - 30">
+  <button class="primary" onclick="addExercise()">သိမ်းမယ်</button>
+  <div id="exerciseLogs"></div>
+ </div>
+ <div class="card">
+  <h2>⚖️ ကိုယ်အလေးချိန် မှတ်တမ်း</h2>
+  <label>ယနေ့ကိုယ်အလေးချိန် (lb)</label><input type="number" id="weightInput" step=".1" placeholder="145">
+  <button class="primary" onclick="addWeight()">ကိုယ်အလေးချိန် သိမ်းမယ်</button>
+  <div id="weightLogs"></div>
+ </div>
 </section>
 
-<section id="weight" class="page">
-<div class="card">
-<h3>⚖️ Weight Record</h3>
-<label>Date</label><input type="date" id="weightDate">
-<label>Weight (lb)</label><input type="number" id="weightValue" min="50" max="500" step=".1" placeholder="145">
-<label>မှတ်ချက်</label><input id="weightNote" placeholder="မနက်အိပ်ရာထပြီးချိန် စသည်">
-<button class="btn full" onclick="addWeight()">Save Weight</button>
-</div>
-<div class="card"><h3>Weight History</h3><div id="weightList"></div></div>
+<section class="page" id="report">
+ <div class="card">
+  <h2>📊 နေ့စဉ်အကျဉ်းချုပ်</h2>
+  <div id="reportSummary"></div>
+ </div>
+ <div class="card">
+  <h2>⚖️ ကိုယ်အလေးချိန် တိုးတက်မှု</h2>
+  <canvas id="weightChart" width="700" height="190"></canvas>
+ </div>
+ <div class="card">
+  <h2>Data Backup</h2>
+  <p class="muted">ဖုန်းပြောင်းခြင်း၊ Browser Data ပျက်ခြင်းများအတွက် Backup ယူထားပါ။</p>
+  <button class="secondary" onclick="backup()">Backup Download</button>
+  <label style="display:block;margin-top:15px">Backup ပြန်ထည့်ရန်</label>
+  <input type="file" id="restoreFile" accept=".json">
+  <button class="secondary" onclick="restore()">Restore Data</button>
+  <button class="secondary" onclick="exportCSV()" style="margin-top:10px">Food Log CSV Export</button>
+ </div>
 </section>
 
-<section id="water" class="page">
-<div class="card">
-<h3>💧 Water Tracker</h3>
-<div class="stat" id="waterTotal">0 ml</div>
-<div class="progress"><span id="waterBar" style="width:0%"></span></div>
-<div class="small" id="waterGoal"></div>
-<div class="grid" style="margin-top:12px">
-<button class="btn" onclick="addWater(250)">+250 ml</button>
-<button class="btn" onclick="addWater(500)">+500 ml</button>
-<button class="btn secondary" onclick="addWater(750)">+750 ml</button>
-<button class="btn secondary" onclick="addWater(1000)">+1000 ml</button>
-</div>
-</div>
-<div class="card">
-<h3>🚶 Exercise Record</h3>
-<label>Date</label><input type="date" id="exerciseDate">
-<label>Activity</label><select id="exerciseType"><option>Walking</option><option>Housework</option><option>Yoga</option><option>Cycling</option><option>Workout</option><option>Other</option></select>
-<label>Duration (minutes)</label><input type="number" id="exerciseDuration" min="1" placeholder="30">
-<button class="btn full" onclick="addExercise()">Save Exercise</button>
-<div id="exerciseList"></div>
-</div>
+<section class="page" id="settings">
+ <div class="card">
+  <h2>⚙️ Profile & Goal Settings</h2>
+  <label>အမည်</label><input id="settingName" value="Phyu Win Mg Mg">
+  <label>အသက်</label><input id="settingAge" type="number" value="34">
+  <label>အရပ် (cm)</label><input id="settingHeight" type="number" value="160">
+  <label>လက်ရှိကိုယ်အလေးချိန် (lb)</label><input id="settingCurrent" type="number" value="145">
+  <label>ရည်မှန်းကိုယ်အလေးချိန် (lb)</label><input id="settingTarget" type="number" value="130">
+  <label>နေ့စဉ်ကယ်လိုရီ ရည်မှန်းချက်</label><input id="settingCalories" type="number" value="1450">
+  <label>နေ့စဉ်စားစရိတ် အနည်းဆုံး (ကျပ်)</label><input id="settingBudgetMin" type="number" value="7000">
+  <label>နေ့စဉ်စားစရိတ် အများဆုံး (ကျပ်)</label><input id="settingBudgetMax" type="number" value="10000">
+  <button class="primary" onclick="saveSettings()">Settings သိမ်းမယ်</button>
+ </div>
+ <div class="notice">အစားအသောက်ဓာတ်ပုံများသည် Internet မှ ရယူထားသော ပုံများဖြစ်သည်။ အစားအစာ၏ အမှန်တကယ်ကယ်လိုရီနှင့် ဈေးနှုန်းသည် ချက်ပြုတ်ပုံ၊ ပမာဏနှင့် ဒေသဈေးနှုန်းအလိုက် ကွာခြားနိုင်သည်။</div>
 </section>
-
-<section id="reports" class="page">
-<div class="card">
-<h3>📊 Monthly Report</h3>
-<label>Month</label><input type="month" id="reportMonth" onchange="renderReport()">
-<div class="grid">
-<div><div class="small">Food Cost</div><div class="stat" id="rCost">0 Ks</div></div>
-<div><div class="small">Calories</div><div class="stat" id="rCal">0</div></div>
-<div><div class="small">Weight Change</div><div class="stat" id="rWeight">--</div></div>
-<div><div class="small">Exercise</div><div class="stat" id="rExercise">0 min</div></div>
+<footer>Phyu Weight Loss Tracker · Your healthy journey 🌿</footer>
 </div>
-<div id="reportDetails" class="small"></div>
-<button class="btn full" onclick="window.print()">Print / Save PDF</button>
-</div>
-<div class="card">
-<h3>💾 Backup & Export</h3>
-<button class="btn secondary full" onclick="backup()">Download Backup JSON</button>
-<button class="btn secondary full" onclick="exportCSV()">Export CSV</button>
-<label>Restore Backup</label><input type="file" id="restoreFile" accept=".json">
-<button class="btn full" onclick="restore()">Restore Data</button>
-</div>
-</section>
-
-<section id="settings" class="page">
-<div class="card">
-<h3>⚙️ Phyu's Profile</h3>
-<label>Name</label><input id="sName" value="Phyu Win Mg Mg">
-<div class="row">
-<div><label>Age</label><input id="sAge" type="number" value="34"></div>
-<div><label>Height (cm)</label><input id="sHeight" type="number" value="160"></div>
-</div>
-<div class="row">
-<div><label>Current Weight (lb)</label><input id="sStart" type="number" value="145"></div>
-<div><label>Target Weight (lb)</label><input id="sTarget" type="number" value="130"></div>
-</div>
-<div class="row">
-<div><label>Daily Calorie Reference</label><input id="sCalorie" type="number" value="1450"></div>
-<div><label>Daily Water Goal (ml)</label><input id="sWater" type="number" value="2000"></div>
-</div>
-<div class="row">
-<div><label>Minimum Food Budget (Ks)</label><input id="sMin" type="number" value="7000"></div>
-<div><label>Maximum Food Budget (Ks)</label><input id="sMax" type="number" value="10000"></div>
-</div>
-<label>Goal Date (optional)</label><input id="sGoalDate" type="date">
-<button class="btn full" onclick="saveSettings()">Save Profile & Goals</button>
-</div>
-<div class="card">
-<h3>Food Price Settings</h3>
-<div class="small">ဈေးနှုန်းများကို ကိုယ့်ဒေသအလိုက် ပြင်နိုင်ပါတယ်။</div>
-<div id="priceSettings"></div>
-<button class="btn full" onclick="savePrices()">Save Food Prices</button>
-</div>
-<div class="card">
-<h3>Data Management</h3>
-<button class="btn secondary full" onclick="backup()">Download Backup</button>
-<button class="btn danger full" onclick="clearAll()">Delete All Data</button>
-</div>
-<div class="notice">
-ကျန်းမာရေးသတိပြုရန် — 1,450 kcal သည် စတင်အသုံးပြုရန် ယာယီခန့်မှန်းချက်သာဖြစ်သည်။ ကိုယ်အလေးချိန်၊ လှုပ်ရှားမှု၊ ကျန်းမာရေးအခြေအနေအလိုက် ပြင်ဆင်ရန်လိုနိုင်သည်။ ကိုယ်ဝန်ရှိခြင်း၊ နို့တိုက်ခြင်း၊ ဆီးချို၊ ကျောက်ကပ်ရောဂါ၊ အစာစားခြင်းဆိုင်ရာရောဂါရှိပါက ဆရာဝန်/အာဟာရပညာရှင်နှင့် တိုင်ပင်ပါ။ အစာမစားဘဲနေခြင်း၊ အလွန်အမင်းကယ်လိုရီလျှော့ခြင်း မလုပ်ပါနှင့်။
-</div>
-</section>
-</main>
 
 <script>
-const KEY="phyuWeightLossTrackerV2";
-const today=()=>{let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-const fresh=()=>({
-settings:{name:"Phyu Win Mg Mg",age:34,height:160,start:145,target:130,calorie:1450,water:2000,min:7000,max:10000,goalDate:""},
-prices:{rice:700,egg:600,fish:1800,chicken:1800,veg:1000,fruit:800,oats:1200,milk:1000,tofu:900,soup:800,banana:500,beans:800},
-weights:[],foods:[],waters:{},exercises:[]
-});
-let db;try{db=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){db=fresh()}
-function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
-function $(id){return document.getElementById(id)}
-function v(id){return $(id).value}
-function n(id){return Number(v(id))||0}
-function money(x){return Math.round(x||0).toLocaleString("en-US")+" Ks"}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
-function currentWeight(){let a=[...db.weights].sort((x,y)=>x.date.localeCompare(y.date));return a.length?a[a.length-1].value:db.settings.start}
-function nav(id){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));$(id).classList.add("active");if(id==="reports")renderReport()}
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>nav(b.dataset.page));
-
-/* 30-day meal plan: estimates are editable through Settings */
-const F={
-rice:{name:"ထမင်း (ပန်းကန်အသေး)",cal:200,price:"rice"},
-egg:{name:"ကြက်ဥပြုတ် ၁ လုံး",cal:75,price:"egg"},
-fish:{name:"ငါးဟင်း/ငါးပေါင်း",cal:180,price:"fish"},
-chicken:{name:"ကြက်သားဟင်း (အဆီနည်း)",cal:200,price:"chicken"},
-veg:{name:"ဟင်းသီးဟင်းရွက်",cal:80,price:"veg"},
-fruit:{name:"သစ်သီးတစ်ပွဲ",cal:90,price:"fruit"},
-oats:{name:"အုတ်ဂျုံ (Oats)",cal:150,price:"oats"},
-milk:{name:"နို့တစ်ခွက်",cal:120,price:"milk"},
-tofu:{name:"တို့ဖူးဟင်း",cal:150,price:"tofu"},
-soup:{name:"ဟင်းချိုတစ်ပွဲ",cal:70,price:"soup"},
-banana:{name:"ငှက်ပျောသီး ၁ လုံး",cal:100,price:"banana"},
-beans:{name:"ပဲပြုတ်",cal:140,price:"beans"}
+const IMG={
+ egg:"https://images.unsplash.com/photo-1525351484163-7529414344d8?w=500",
+ oats:"https://images.unsplash.com/photo-1517673132405-a56a62b18caf?w=500",
+ rice:"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=500",
+ fish:"https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500",
+ chicken:"https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=500",
+ salad:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500",
+ fruit:"https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=500",
+ soup:"https://images.unsplash.com/photo-1547592180-85f173990554?w=500",
+ tofu:"https://images.unsplash.com/photo-1547592180-85f173990554?w=500",
+ bread:"https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500",
+ banana:"https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=500",
+ mohinga:"https://images.unsplash.com/photo-1547592180-85f173990554?w=500"
 };
-const weeks=[
-{b:["egg","banana"],l:["rice","fish","veg"],d:["chicken","soup","veg"],s:["fruit"]},
-{b:["oats","milk"],l:["rice","chicken","veg"],d:["tofu","soup","veg"],s:["banana"]},
-{b:["egg","fruit"],l:["rice","fish","soup"],d:["chicken","veg"],s:["milk"]},
-{b:["beans","egg"],l:["rice","tofu","veg"],d:["fish","soup","veg"],s:["fruit"]},
-{b:["oats","banana"],l:["rice","chicken","soup"],d:["fish","veg"],s:["milk"]},
-{b:["egg","milk"],l:["rice","fish","veg"],d:["tofu","soup"],s:["banana"]},
-{b:["beans","fruit"],l:["rice","chicken","veg"],d:["fish","soup","veg"],s:["fruit"]}
+const F=(name,kcal,cost,img)=>({name,kcal,cost,img:IMG[img]||IMG.salad});
+const templates=[
+[
+["မနက်စာ",F("ကြက်ဥပြုတ် ၂ လုံး + ပေါင်မုန့် ၁ ချပ်",280,1500,"egg")],
+["နေ့လယ်စာ",F("ထမင်း + ငါးဟင်း + ဟင်းရွက်",480,3000,"fish")],
+["ညစာ",F("ကြက်သားဟင်းချို + ထမင်းအနည်းငယ်",400,2800,"soup")],
+["Snack",F("ငှက်ပျောသီး ၁ လုံး",100,500,"banana")]],
+[
+["မနက်စာ",F("Oats + ငှက်ပျောသီး",300,1800,"oats")],
+["နေ့လယ်စာ",F("ထမင်း + ကြက်သား + သခွားသီး",500,3200,"chicken")],
+["ညစာ",F("တို့ဖူးသုပ် + ကြက်ဥ",380,2500,"tofu")],
+["Snack",F("ပန်းသီး ၁ လုံး",90,1000,"fruit")]],
+[
+["မနက်စာ",F("မုန့်ဟင်းခါး အကြော်မပါ",350,2000,"mohinga")],
+["နေ့လယ်စာ",F("ထမင်း + ငါးပေါင်း + ဟင်းရွက်",480,3000,"fish")],
+["ညစာ",F("ကြက်သားသုပ် + ထမင်းအနည်းငယ်",400,2800,"salad")],
+["Snack",F("သခွားသီး + ကြက်ဥပြုတ်",120,1000,"egg")]],
+[
+["မနက်စာ",F("ကန်စွန်းဥ + ကြက်ဥပြုတ်",280,1500,"egg")],
+["နေ့လယ်စာ",F("ထမင်း + ပဲဟင်း + ငါး",500,3000,"rice")],
+["ညစာ",F("ဟင်းရွက်စုံဟင်းချို + တို့ဖူး",350,2500,"soup")],
+["Snack",F("ငှက်ပျောသီး ၁ လုံး",100,500,"banana")]],
+[
+["မနက်စာ",F("ပေါင်မုန့် + ကြက်ဥ",300,1500,"bread")],
+["နေ့လယ်စာ",F("ထမင်း + ကြက်သားဟင်း",500,3200,"chicken")],
+["ညစာ",F("ငါးဟင်းချို + ဟင်းရွက်",380,2800,"soup")],
+["Snack",F("သစ်သီးတစ်မျိုး",100,1000,"fruit")]],
+[
+["မနက်စာ",F("Oats + ပန်းသီး",300,2000,"oats")],
+["နေ့လယ်စာ",F("ထမင်း + ငါးဟင်း + ပဲသီး",480,3000,"fish")],
+["ညစာ",F("ကြက်ဥဟင်း + ဟင်းရွက်",380,2200,"egg")],
+["Snack",F("သခွားသီး",50,500,"salad")]],
+[
+["မနက်စာ",F("ဆန်ပြုတ် + ကြက်ဥ",280,1500,"soup")],
+["နေ့လယ်စာ",F("ထမင်း + ကြက်သားပေါင်း",500,3200,"chicken")],
+["ညစာ",F("တို့ဖူးဟင်းချို + ဟင်းရွက်",350,2500,"tofu")],
+["Snack",F("အသီးတစ်မျိုး",100,1000,"fruit")]]
 ];
-function planFor(day){return weeks[(day-1)%7]}
-function itemInfo(key){let x=F[key],price=db.prices[x.price]||0;return {...x,cost:price}}
-function sumItems(keys){return keys.reduce((a,k)=>{let x=itemInfo(k);a.cal+=x.cal;a.cost+=x.cost;return a},{cal:0,cost:0})}
-function renderPlan(){
- let day=Number(v("planDay"))||1,p=planFor(day),labels=[["b","မနက်စာ"],["l","နေ့လယ်စာ"],["d","ညစာ"],["s","အဆာပြေ"]];
- let html="";
- labels.forEach(([key,label])=>{let sum=sumItems(p[key]);html+=`<div class="meal"><strong>${label}</strong><p>${p[key].map(k=>itemInfo(k).name).join("၊ ")}</p><div class="small"><span>${sum.cal} kcal ခန့်</span><span>${money(sum.cost)}</span></div></div>`});
- let total=[...p.b,...p.l,...p.d,...p.s].reduce((a,k)=>{let x=itemInfo(k);a.cal+=x.cal;a.cost+=x.cost;return a},{cal:0,cost:0});
- $("planContent").innerHTML=html;$("planCal").textContent=total.cal+" kcal";$("planCost").textContent=money(total.cost);
-}
-function addPlanToLog(){
- let day=Number(v("planDay"))||1,p=planFor(day),date=v("planDate")||today(),added=[];
- [["Breakfast",p.b],["Lunch",p.l],["Dinner",p.d],["Snack",p.s]].forEach(([meal,keys])=>keys.forEach(k=>{let x=itemInfo(k);added.push({id:uid(),date,meal,name:x.name,cal:x.cal,cost:x.cost,qty:"Plan estimate"})}));
- if(!confirm("ရွေးထားသော Day "+day+" အစားအစာများကို "+date+" Food Log ထဲထည့်မလား"))return;
- db.foods.push(...added);save();nav("log");$("foodDate").value=date;renderFoodList();
-}
-function populatePresets(){
- $("foodPreset").innerHTML='<option value="">-- ရွေးချယ်ပါ --</option>'+Object.keys(F).map(k=>`<option value="${k}">${F[k].name}</option>`).join("");
-}
-function chooseFood(){let k=v("foodPreset");if(!k)return;let x=itemInfo(k);$("foodName").value=x.name;$("foodCal").value=x.cal;$("foodCost").value=x.cost}
-function addFood(){
- let date=v("foodDate"),name=v("foodName").trim(),cal=n("foodCal"),cost=n("foodCost");
- if(!date||!name||cal<0||cost<0)return alert("နေ့စွဲ၊ အစားအစာအမည်၊ Calories နှင့် Cost ကို မှန်ကန်စွာထည့်ပါ");
- db.foods.push({id:uid(),date,meal:v("mealType"),name,cal,cost,qty:v("foodQty")});save();
- $("foodName").value="";$("foodCal").value="";$("foodCost").value="";$("foodQty").value="";
-}
-function deleteFood(id){if(confirm("ဒီစာရင်းကို ဖျက်မလား")){db.foods=db.foods.filter(x=>x.id!==id);save()}}
-function renderFoodList(){
- let date=v("foodDate")||today(),arr=db.foods.filter(x=>x.date===date);
- let cal=arr.reduce((a,x)=>a+x.cal,0),cost=arr.reduce((a,x)=>a+x.cost,0);
- $("logSummary").innerHTML=`စုစုပေါင်း ${cal} kcal • ကုန်ကျငွေ ${money(cost)}<br>စားသောက်မှု ${arr.length} ကြိမ်`;
- $("foodList").innerHTML=arr.length?arr.map(x=>`<div class="item"><span><b>${esc(x.meal)} • ${esc(x.name)}</b><br>${x.cal} kcal • ${money(x.cost)}<br><span class="small">${esc(x.qty)}</span></span><button onclick="deleteFood('${x.id}')">ဖျက်</button></div>`).join(""):'<div class="empty">ဒီနေ့အတွက် စာရင်းမရှိသေးပါ</div>';
-}
-function addWeight(){
- let date=v("weightDate"),value=n("weightValue");
- if(!date||value<70||value>500)return alert("Weight ကို lb ဖြင့် မှန်ကန်စွာထည့်ပါ");
- db.weights.push({id:uid(),date,value,note:v("weightNote")});save();$("weightValue").value="";$("weightNote").value="";
-}
-function deleteWeight(id){if(confirm("Weight မှတ်တမ်းဖျက်မလား")){db.weights=db.weights.filter(x=>x.id!==id);save()}}
-function addWater(amount){let d=today();db.waters[d]=(db.waters[d]||0)+amount;save()}
-function addExercise(){
- if(!v("exerciseDate")||n("exerciseDuration")<=0)return alert("နေ့စွဲနှင့် မိနစ်ထည့်ပါ");
- db.exercises.push({id:uid(),date:v("exerciseDate"),type:v("exerciseType"),duration:n("exerciseDuration")});save();$("exerciseDuration").value="";
-}
-function deleteExercise(id){db.exercises=db.exercises.filter(x=>x.id!==id);save()}
-function saveSettings(){
- db.settings={name:v("sName"),age:n("sAge"),height:n("sHeight"),start:n("sStart"),target:n("sTarget"),calorie:n("sCalorie"),water:n("sWater"),min:n("sMin"),max:n("sMax"),goalDate:v("sGoalDate")};save();alert("Profile saved");
-}
-function renderSettings(){
- let s=db.settings;
- [["sName","name"],["sAge","age"],["sHeight","height"],["sStart","start"],["sTarget","target"],["sCalorie","calorie"],["sWater","water"],["sMin","min"],["sMax","max"],["sGoalDate","goalDate"]].forEach(([id,k])=>$(id).value=s[k]??"");
- $("priceSettings").innerHTML=Object.keys(F).map(k=>{let p=F[k].price;return `<div class="row"><div class="small" style="padding:12px 0">${F[k].name}</div><div><input type="number" min="0" id="price_${p}" value="${db.prices[p]||0}"></div></div>`}).join("");
-}
-function savePrices(){Object.keys(F).forEach(k=>{let p=F[k].price;db.prices[p]=Number($("price_"+p).value)||0});save();renderPlan();alert("ဈေးနှုန်းသိမ်းပြီးပါပြီ")}
-function renderWeightList(){
- let a=[...db.weights].sort((x,y)=>y.date.localeCompare(x.date));
- $("weightList").innerHTML=a.length?a.map(x=>`<div class="item"><span><b>${esc(x.date)}</b><br>${x.value} lb • ${(x.value*.453592).toFixed(1)} kg<br><span class="small">${esc(x.note)}</span></span><button onclick="deleteWeight('${x.id}')">ဖျက်</button></div>`).join(""):'<div class="empty">Weight မှတ်တမ်းမရှိသေးပါ</div>';
-}
-function renderExerciseList(){
- let a=db.exercises.filter(x=>x.date===today());
- $("exerciseList").innerHTML=a.length?a.map(x=>`<div class="item"><span>${esc(x.type)} • ${x.duration} min</span><button onclick="deleteExercise('${x.id}')">ဖျက်</button></div>`).join(""):'<div class="empty">ယနေ့ Exercise မရှိသေးပါ</div>';
-}
-function renderWater(){
- let w=db.waters[today()]||0,g=db.settings.water||2000;
- $("waterTotal").textContent=w.toLocaleString()+" ml";$("waterBar").style.width=Math.min(100,w/g*100)+"%";$("waterGoal").textContent="ရည်မှန်းချက် "+g.toLocaleString()+" ml";
-}
-function renderDashboard(){
- let s=db.settings,cur=currentWeight(),target=s.target||130,remaining=Math.max(0,cur-target);
- $("current").textContent=cur+" lb";$("target").textContent=target+" lb";$("remaining").textContent=remaining.toFixed(1)+" lb";
- let pct=s.start>target?Math.max(0,Math.min(100,(s.start-cur)/(s.start-target)*100)):0;
- $("goalBar").style.width=pct+"%";$("goalText").textContent=pct.toFixed(1)+"% ပြီးမြောက် • "+(cur<=(target)? "Goal ရောက်ရှိပါပြီ":"လက်ရှိ "+cur+" lb");
- let bmi=s.height?((cur*.453592)/Math.pow(s.height/100,2)):0;
- $("bmi").textContent=bmi?bmi.toFixed(1):"--";$("bmiText").textContent=bmi<18.5?"ပုံမှန်အောက်":bmi<25?"ပုံမှန်အပိုင်း":bmi<30?"ပိုလျှံအလေးချိန်အပိုင်း":"အဝလွန်အပိုင်း";
- let foods=db.foods.filter(x=>x.date===today()),cal=foods.reduce((a,x)=>a+x.cal,0),cost=foods.reduce((a,x)=>a+x.cost,0),water=db.waters[today()]||0,ex=db.exercises.filter(x=>x.date===today()).reduce((a,x)=>a+x.duration,0);
- $("todayCal").textContent=cal.toLocaleString();$("todayCost").textContent=money(cost);$("todayWater").textContent=water+" ml";$("todayExercise").textContent=ex+" min";
- $("budgetStatus").textContent=cost===0?"ယနေ့စာရင်း မထည့်ရသေးပါ":cost<s.min?"Budget အောက်":cost>s.max?"Budget ကျော်နေပါသည်":"Budget အတွင်း";
- $("summary").innerHTML=`အစားအစာ ${foods.length} ကြိမ် • Calories ${cal} kcal • ကုန်ကျငွေ ${money(cost)}<br>ရေ ${water} ml • လေ့ကျင့်ခန်း ${ex} မိနစ်<br>ကယ်လိုရီပန်းတိုင် ${s.calorie} kcal နှင့် ကွာဟချက် ${s.calorie-cal} kcal`;
- drawChart();
-}
-function drawChart(){
- let c=$("chart"),ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);
- let a=[...db.weights].sort((x,y)=>x.date.localeCompare(y.date));
- if(!a.length){ctx.fillStyle="#718078";ctx.font="18px Arial";ctx.fillText("Weight မှတ်တမ်းထည့်ပြီးမှ Chart ပေါ်ပါမည်",100,120);return}
- let vals=a.map(x=>x.value),min=Math.min(...vals)-1,max=Math.max(...vals)+1,range=max-min||1;
- ctx.strokeStyle="#e4ece6";for(let i=0;i<5;i++){let y=20+i*(h-45)/4;ctx.beginPath();ctx.moveTo(40,y);ctx.lineTo(w-15,y);ctx.stroke()}
- ctx.strokeStyle="#16845b";ctx.lineWidth=4;ctx.beginPath();
- a.forEach((x,i)=>{let px=45+(a.length===1?0:i*(w-80)/(a.length-1)),py=20+(max-x.value)*(h-45)/range;i?ctx.lineTo(px,py):ctx.moveTo(px,py)});ctx.stroke();
- a.forEach((x,i)=>{let px=45+(a.length===1?0:i*(w-80)/(a.length-1)),py=20+(max-x.value)*(h-45)/range;ctx.fillStyle="#16845b";ctx.beginPath();ctx.arc(px,py,5,0,7);ctx.fill()});
-}
-function renderReport(){
- let m=v("reportMonth")||today().slice(0,7),foods=db.foods.filter(x=>x.date.startsWith(m)),weights=db.weights.filter(x=>x.date.startsWith(m)).sort((a,b)=>a.date.localeCompare(b.date)),ex=db.exercises.filter(x=>x.date.startsWith(m));
- let cost=foods.reduce((a,x)=>a+x.cost,0),cal=foods.reduce((a,x)=>a+x.cal,0),mins=ex.reduce((a,x)=>a+x.duration,0);
- $("rCost").textContent=money(cost);$("rCal").textContent=cal.toLocaleString();$("rExercise").textContent=mins+" min";
- $("rWeight").textContent=weights.length?(weights.at(-1).value-weights[0].value).toFixed(1)+" lb":"--";
- $("reportDetails").innerHTML=`Food entries: ${foods.length}<br>Weight records: ${weights.length}<br>Exercise sessions: ${ex.length}<br>နေ့စဉ်ပျမ်းမျှကုန်ကျငွေ: ${money(cost/(new Set(foods.map(x=>x.date)).size||1))}`;
-}
-function backup(){
- let a=document.createElement("a"),blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});a.href=URL.createObjectURL(blob);a.download="phyu-weight-loss-backup.json";a.click();URL.revokeObjectURL(a.href);
-}
-function restore(){
- let f=$("restoreFile").files[0];if(!f)return alert("Backup JSON ဖိုင်ရွေးပါ");
- let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.settings||!Array.isArray(d.foods)||!Array.isArray(d.weights))throw Error();db=d;save();alert("Restore successful")}catch(e){alert("Backup ဖိုင် မမှန်ပါ")}};r.readAsText(f);
-}
-function exportCSV(){
- let rows=[["Date","Meal","Food","Calories","Cost Ks","Quantity"],...db.foods.map(x=>[x.date,x.meal,x.name,x.cal,x.cost,x.qty])];
- let csv="\uFEFF"+rows.map(r=>r.map(x=>'"'+String(x??"").replace(/"/g,'""')+'"').join(",")).join("\n");
- let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="phyu-food-records.csv";a.click();URL.revokeObjectURL(a.href);
-}
-function clearAll(){if(confirm("Data အားလုံးဖျက်မှာ သေချာပါသလား။ Backup အရင်ယူပါ")){db=fresh();save()}}
+let data=JSON.parse(localStorage.getItem("phyuWeightLossTrackerV3")||"null")||{
+settings:{name:"Phyu Win Mg Mg",age:34,height:160,current:145,target:130,calories:1450,budgetMin:7000,budgetMax:10000},
+foods:[],water:{},exercises:[],weights:[{date:new Date().toISOString().slice(0,10),weight:145}]
+};
+let selectedDay=1;
+const today=()=>new Date().toISOString().slice(0,10);
+function save(){localStorage.setItem("phyuWeightLossTrackerV3",JSON.stringify(data));renderAll()}
+function showPage(id,btn){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");renderAll()}
+function planFor(day){return templates[(day-1)%templates.length]}
+function renderDays(){let el=document.getElementById("dayGrid");el.innerHTML="";for(let i=1;i<=30;i++){let b=document.createElement("button");b.textContent=i;b.className=i===selectedDay?"selected":"";b.onclick=()=>{selectedDay=i;renderPlan()};el.appendChild(b)}}
+function renderPlan(){renderDays();let meals=planFor(selectedDay);document.getElementById("dayLabel").textContent=selectedDay;document.getElementById("planTitle").textContent="Day "+selectedDay+" အစားအသောက်အစီအစဉ်";document.getElementById("planTotal").textContent=meals.reduce((s,m)=>s+m[1].kcal,0)+" kcal";document.getElementById("mealList").innerHTML=meals.map((m,i)=>`<div class="meal"><img src="${m[1].img}" alt="${m[1].name}" loading="lazy" onerror="this.src='${IMG.salad}'"><div><h3>${m[0]}</h3><b>${m[1].name}</b><div class="meta">🔥 ${m[1].kcal} kcal · 💰 ${m[1].cost.toLocaleString()} ကျပ်</div><button class="secondary" onclick="addPlanMeal(${i})">+ Food Log ထဲထည့်မယ်</button></div></div>`).join("")}
+function planDate(){let d=new Date();d.setDate(d.getDate()+selectedDay-1);return d.toISOString().slice(0,10)}
+function addPlanMeal(i){let m=planFor(selectedDay)[i];data.foods.push({date:planDate(),type:m[0],name:m[1].name,kcal:m[1].kcal,cost:m[1].cost});save();alert("Food Log ထဲ ထည့်ပြီးပါပြီ")}
+function addWholeDay(){let date=planDate();planFor(selectedDay).forEach(m=>data.foods.push({date,type:m[0],name:m[1].name,kcal:m[1].kcal,cost:m[1].cost}));save();alert("တစ်နေ့စာ Meal Plan ကို Food Log ထဲ ထည့်ပြီးပါပြီ")}
+function addFood(){let name=document.getElementById("foodName").value.trim(),kcal=Number(document.getElementById("foodKcal").value),cost=Number(document.getElementById("foodPrice").value);if(!name||!kcal){alert("အစားအစာအမည်နှင့် ကယ်လိုရီ ဖြည့်ပါ");return}data.foods.push({date:document.getElementById("foodDate").value||today(),type:document.getElementById("foodType").value,name,kcal,cost});document.getElementById("foodName").value="";document.getElementById("foodKcal").value="";document.getElementById("foodPrice").value="";save()}
+function removeFood(i){data.foods.splice(i,1);save()}
+function addWater(n){let d=today();data.water[d]=(data.water[d]||0)+n;save()}
+function addExercise(){let type=document.getElementById("exerciseType").value,mins=Number(document.getElementById("exerciseMinutes").value);if(!mins){alert("ကြာချိန် ဖြည့်ပါ");return}data.exercises.push({date:today(),type,mins});document.getElementById("exerciseMinutes").value="";save()}
+function addWeight(){let w=Number(document.getElementById("weightInput").value);if(!w){alert("ကိုယ်အလေးချိန် ဖြည့်ပါ");return}data.weights.push({date:today(),weight:w});data.settings.current=w;save();document.getElementById("weightInput").value=""}
+function saveSettings(){let s=data.settings;s.name=document.getElementById("settingName").value;s.age=+document.getElementById("settingAge").value;s.height=+document.getElementById("settingHeight").value;s.current=+document.getElementById("settingCurrent").value;s.target=+document.getElementById("settingTarget").value;s.calories=+document.getElementById("settingCalories").value;s.budgetMin=+document.getElementById("settingBudgetMin").value;s.budgetMax=+document.getElementById("settingBudgetMax").value;save();alert("Settings သိမ်းပြီးပါပြီ")}
 function renderAll(){
- renderSettings();renderPlan();renderFoodList();renderWeightList();renderWater();renderExerciseList();renderDashboard();renderReport();
+let s=data.settings,foods=data.foods.filter(x=>x.date===today()),k=foods.reduce((a,x)=>a+x.kcal,0),c=foods.reduce((a,x)=>a+x.cost,0);
+document.getElementById("currentWeight").textContent=s.current+" lb";document.getElementById("targetWeight").textContent=s.target+" lb";document.getElementById("todayCalories").textContent=k.toLocaleString();document.getElementById("todayCost").textContent=c.toLocaleString();
+let lost=s.current-s.target,done=Math.max(0,(145-s.current)),pct=Math.min(100,Math.round(done/Math.max(1,145-s.target)*100));document.getElementById("goalPercent").textContent=pct+"%";document.getElementById("goalBar").style.width=pct+"%";document.getElementById("goalText").textContent=Math.max(0,s.current-s.target).toFixed(1)+" lb လျှော့ချရန်";
+document.getElementById("foodDate").value=today();document.getElementById("logDateLabel").textContent=today();
+document.getElementById("foodLogs").innerHTML=foods.length?foods.map((x)=>`<div class="logitem"><div class="row"><b>${x.type} · ${x.name}</b><button class="secondary" onclick="removeFood(${data.foods.indexOf(x)})">ဖျက်</button></div><span class="muted">${x.kcal} kcal · ${Number(x.cost).toLocaleString()} ကျပ်</span></div>`).join(""):"မှတ်တမ်းမရှိသေးပါ";
+let w=data.water[today()]||0;document.getElementById("waterValue").textContent=w+" ml";document.getElementById("waterBar").style.width=Math.min(100,w/2000*100)+"%";
+document.getElementById("exerciseLogs").innerHTML=data.exercises.filter(x=>x.date===today()).map(x=>`<div class="logitem">${x.type} — ${x.mins} မိနစ်</div>`).join("")||"လေ့ကျင့်ခန်းမှတ်တမ်းမရှိသေးပါ";
+document.getElementById("weightLogs").innerHTML=data.weights.slice(-8).reverse().map(x=>`<div class="logitem">${x.date} — <b>${x.weight} lb</b></div>`).join("");
+document.getElementById("reportSummary").innerHTML=`ဒီနေ့ ကယ်လိုရီ: <b>${k} kcal</b><br>စားစရိတ်: <b>${c.toLocaleString()} ကျပ်</b><br>ရေသောက်ပမာဏ: <b>${w} ml</b><br>လေ့ကျင့်ခန်း: <b>${data.exercises.filter(x=>x.date===today()).reduce((a,x)=>a+x.mins,0)} မိနစ်</b><br>Budget: <b>${s.budgetMin.toLocaleString()} – ${s.budgetMax.toLocaleString()} ကျပ်</b>`;
+drawChart();renderPlan();
 }
-function init(){
- let dates=["foodDate","weightDate","exerciseDate","planDate"];dates.forEach(id=>$(id).value=today());
- $("reportMonth").value=today().slice(0,7);
- for(let i=1;i<=30;i++)$("planDay").add(new Option("Day "+i,i));
- populatePresets();renderAll();
- $("foodDate").addEventListener("change",renderFoodList);
-}
-init();
+function drawChart(){let c=document.getElementById("weightChart"),ctx=c.getContext("2d");ctx.clearRect(0,0,c.width,c.height);let arr=data.weights.slice(-12);if(!arr.length)return;let vals=arr.map(x=>x.weight),min=Math.min(...vals)-1,max=Math.max(...vals)+1;ctx.strokeStyle="#39866b";ctx.lineWidth=3;ctx.beginPath();arr.forEach((x,i)=>{let px=25+i*(c.width-50)/Math.max(1,arr.length-1),py=c.height-25-(x.weight-min)/(max-min)*(c.height-55);i?ctx.lineTo(px,py):ctx.moveTo(px,py)});ctx.stroke();arr.forEach((x,i)=>{let px=25+i*(c.width-50)/Math.max(1,arr.length-1),py=c.height-25-(x.weight-min)/(max-min)*(c.height-55);ctx.fillStyle="#39866b";ctx.beginPath();ctx.arc(px,py,5,0,Math.PI*2);ctx.fill()})}
+function backup(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="phyu-weight-loss-backup.json";a.click();URL.revokeObjectURL(a.href)}
+function restore(){let f=document.getElementById("restoreFile").files[0];if(!f)return alert("Backup ဖိုင်ရွေးပါ");let r=new FileReader();r.onload=()=>{try{data=JSON.parse(r.result);save();alert("Restore အောင်မြင်ပါပြီ")}catch(e){alert("ဖိုင်မှားနေပါတယ်")}};r.readAsText(f)}
+function exportCSV(){let rows=[["Date","Meal","Food","Calories","Cost"],...data.foods.map(x=>[x.date,x.type,x.name,x.kcal,x.cost])];let csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download="phyu-food-log.csv";a.click()}
+function initSettings(){let s=data.settings;for(let [id,key] of Object.entries({settingName:"name",settingAge:"age",settingHeight:"height",settingCurrent:"current",settingTarget:"target",settingCalories:"calories",settingBudgetMin:"budgetMin",settingBudgetMax:"budgetMax"}))document.getElementById(id).value=s[key]}
+initSettings();renderAll();
 </script>
 </body>
 </html>
